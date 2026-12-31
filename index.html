@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#071a2c"><meta name="description" content="Tide Pro by Mahmoud Adel — Egyptian coast tide and marine weather dashboard">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>Tide Pro | Mahmoud Adel</title>
+<style>
+:root{color-scheme:dark;--bg:#061525;--panel:#0d2439;--panel2:#102d46;--line:#1d405b;--text:#edf6ff;--muted:#9db4c8;--gold:#e4b85d;--cyan:#55c7d9;--green:#65d6a4;--red:#ff8c83}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -20%,#164466 0,transparent 42%),var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}.wrap{max-width:1000px;margin:auto;padding:18px 16px 36px}.top{display:flex;align-items:center;gap:14px;margin-bottom:20px}.logo{width:62px;height:62px;flex:none}.brand h1{font-size:23px;letter-spacing:1.5px;margin:0;color:var(--gold)}.brand p{margin:3px 0 0;color:var(--muted);font-size:12px}.sub{font-size:11px;color:#c3d3e1;margin-top:4px}.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0}.select,button{background:var(--panel2);border:1px solid var(--line);border-radius:12px;color:var(--text);padding:11px 13px;font:inherit}.select{flex:1;min-width:170px}button{cursor:pointer}button.primary{background:linear-gradient(120deg,#b68b3f,#e4b85d);color:#091827;border:0;font-weight:750}.status{font-size:12px;color:var(--muted);margin-inline-start:auto}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.card{background:linear-gradient(145deg,var(--panel),#0a1e31);border:1px solid var(--line);border-radius:17px;padding:14px;min-width:0}.card h3{font-size:12px;color:var(--muted);font-weight:600;margin:0 0 9px}.value{font-size:25px;font-weight:750;letter-spacing:-.5px}.unit{font-size:12px;color:var(--muted);margin-inline-start:4px}.small{font-size:11px;color:var(--muted);margin-top:6px}.section{margin-top:18px}.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:0 2px 10px}.sectionhead h2{font-size:15px;margin:0}.tag{font-size:10px;border:1px solid #3d667b;color:#b9d7e5;border-radius:20px;padding:4px 8px}.chartbox{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:14px;overflow:hidden}.chartbox canvas{width:100%;height:210px;display:block}.legend{display:flex;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:11px;margin-top:8px}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--cyan);margin-left:5px}.dot.gold{background:var(--gold)}.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:15px}table{border-collapse:collapse;width:100%;min-width:520px;background:var(--panel);font-size:12px}th,td{padding:11px 12px;text-align:center;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--muted);font-weight:600;background:#102a41}tr:last-child td{border:0}.note{border-right:3px solid var(--gold);padding:10px 12px;background:#142b3d;border-radius:9px;color:#c4d3df;font-size:11px;line-height:1.7;margin-top:14px}.footer{text-align:center;color:#718da5;font-size:10px;margin:22px 0 0}.loading{opacity:.65}.error{color:var(--red);font-size:12px;margin:8px 2px}.hidden{display:none}@media(max-width:700px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.value{font-size:22px}.wrap{padding:14px 12px 28px}.logo{width:54px;height:54px}}@media(min-width:900px){.grid{gap:14px}.card{padding:17px}}
+</style></head>
+<body><main class="wrap">
+<header class="top"><img class="logo" src="icon.svg" alt="Tide Pro logo"><div class="brand"><h1>TIDE PRO</h1><p>MAHMOUD ADEL · SENIOR HYDROGRAPHIC SURVEYOR</p><div class="sub">Tide Prediction &amp; Marine Weather · Egypt</div></div></header>
+<div class="bar"><select id="station" class="select" aria-label="اختر المحطة"></select><button id="refresh" class="primary">تحديث البيانات ↻</button><span id="status" class="status">جاهز</span></div>
+<div class="sectionhead"><h2 id="stationTitle">الإسكندرية</h2><span class="tag">EGYPTIAN COASTS</span></div>
+<section class="grid" id="metrics">
+<div class="card"><h3>مستوى سطح البحر · Sea level</h3><div class="value" id="sea">—<span class="unit">m MSL</span></div><div class="small" id="seaTime">—</div></div>
+<div class="card"><h3>ارتفاع الموج · Wave height</h3><div class="value" id="wave">—<span class="unit">m</span></div><div class="small" id="waveDir">الاتجاه —</div></div>
+<div class="card"><h3>سرعة الرياح · Wind</h3><div class="value" id="wind">—<span class="unit">kn</span></div><div class="small" id="windDir">الاتجاه —</div></div>
+<div class="card"><h3>درجة حرارة البحر · SST</h3><div class="value" id="sst">—<span class="unit">°C</span></div><div class="small" id="pressure">الضغط —</div></div>
+</section>
+<section class="section"><div class="sectionhead"><h2>منحنى مستوى سطح البحر</h2><span class="tag">HOURLY MODEL</span></div><div class="chartbox"><canvas id="chart" width="900" height="260"></canvas><div class="legend"><span><i class="dot"></i> Sea level (m MSL)</span><span>توقعات نموذجية كل ساعة</span></div></div></section>
+<section class="section"><div class="sectionhead"><h2>التوقعات البحرية · الساعات القادمة</h2><span class="tag">NEXT 24 HOURS</span></div><div class="tablewrap"><table><thead><tr><th>الوقت</th><th>Sea level (m)</th><th>Wave (m)</th><th>Wind (kn)</th><th>Wind dir (°)</th></tr></thead><tbody id="rows"><tr><td colspan="5">في انتظار تحميل البيانات…</td></tr></tbody></table></div></section>
+<div class="note"><b>ملاحظة مهنية:</b> قيمة Sea level هنا ارتفاع نموذجي بالنسبة لمتوسط سطح البحر العالمي (MSL)، وليست Chart Datum أو LAT ولا تُستخدم وحدها لحساب UKC أو أعمال الرفع الهيدروغرافي الدقيقة. الدقة قرب الساحل محدودة. سيتم إضافة جداول HW/LW المعتمدة عندما تتوفر معاملات المد أو جداول رسمية موثوقة لكل محطة.</div>
+<footer class="footer">Tide Pro · Mahmoud Adel · Data: Open-Meteo Marine &amp; Weather APIs</footer>
+<div id="err" class="error"></div>
+</main><script>
+const stations=[
+{name:'الإسكندرية · Alexandria',lat:31.2001,lon:29.9187,sea:true},
+{name:'مطروح · Mersa Matruh',lat:31.3543,lon:27.2373},
+{name:'العلمين · El Alamein',lat:30.8481,lon:28.9550},
+{name:'رشيد · Rosetta',lat:31.4044,lon:30.4164},
+{name:'دمياط · Damietta',lat:31.4175,lon:31.8144},
+{name:'بورسعيد · Port Said',lat:31.2653,lon:32.3019},
+{name:'العريش · El Arish',lat:31.1310,lon:33.7984},
+{name:'السويس · Suez',lat:29.9668,lon:32.5498},
+{name:'الغردقة · Hurghada',lat:27.2579,lon:33.8116},
+{name:'الجونة · El Gouna',lat:27.3942,lon:33.6782},
+{name:'سفاجا · Safaga',lat:26.7491,lon:33.9365},
+{name:'القصير · El Quseir',lat:26.1043,lon:34.2779},
+{name:'مرسى علم · Marsa Alam',lat:25.0676,lon:34.8780},
+{name:'شرم الشيخ · Sharm El Sheikh',lat:27.9158,lon:34.3300},
+{name:'دهب · Dahab',lat:28.5091,lon:34.5136},
+{name:'نويبع · Nuweiba',lat:29.0468,lon:34.6634}
+];
+const $=id=>document.getElementById(id), sel=$('station');stations.forEach((s,i)=>{let o=document.createElement('option');o.value=i;o.textContent=s.name;sel.append(o)});
+const fmt=(v,d=1)=>Number.isFinite(v)?v.toFixed(d):'—';const kn=v=>v/1.852;const dirs=['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SSW','SW','WSW','W','WNW','NW','NNW'];const compass=d=>Number.isFinite(d)?dirs[Math.round(d/22.5)%16]+' · '+Math.round(d)+'°':'—';
+let marine=null,weather=null;
+async function load(){const s=stations[+sel.value];$('status').textContent='جارٍ التحديث…';$('err').textContent='';$('metrics').classList.add('loading');$('stationTitle').textContent=s.name;
+const murl=`https://marine-api.open-meteo.com/v1/marine?latitude=${s.lat}&longitude=${s.lon}&hourly=wave_height,wave_direction,wave_period,sea_level_height_msl,sea_surface_temperature&current=wave_height,wave_direction,sea_level_height_msl,sea_surface_temperature&forecast_days=3&timezone=Africa%2FCairo&length_unit=metric&cell_selection=sea`;
+const wurl=`https://api.open-meteo.com/v1/forecast?latitude=${s.lat}&longitude=${s.lon}&current=temperature_2m,relative_humidity_2m,pressure_msl,wind_speed_10m,wind_direction_10m&hourly=wind_speed_10m,wind_direction_10m,pressure_msl,temperature_2m&forecast_days=3&timezone=Africa%2FCairo&wind_speed_unit=kn`;
+try{const [mr,wr]=await Promise.all([fetch(murl),fetch(wurl)]);if(!mr.ok||!wr.ok)throw Error('تعذر الاتصال بمصدر البيانات');[marine,weather]=await Promise.all([mr.json(),wr.json()]);render();$('status').textContent='آخر تحديث: '+new Date().toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'});}catch(e){$('status').textContent='فشل التحديث';$('err').textContent=e.message+' — تحقق من الاتصال بالإنترنت.';}finally{$('metrics').classList.remove('loading')}}
+function render(){const c=marine.current||{},w=weather.current||{};const sea=c.sea_level_height_msl,wave=c.wave_height,wind=w.wind_speed_10m,wd=w.wind_direction_10m;
+$('sea').innerHTML=`${fmt(sea,2)}<span class="unit">m MSL</span>`;$('seaTime').textContent=c.time||'—';$('wave').innerHTML=`${fmt(wave,2)}<span class="unit">m</span>`;$('waveDir').textContent='الاتجاه '+compass(c.wave_direction);$('wind').innerHTML=`${fmt(wind,1)}<span class="unit">kn</span>`;$('windDir').textContent='الاتجاه '+compass(wd);$('sst').innerHTML=`${fmt(c.sea_surface_temperature,1)}<span class="unit">°C</span>`;$('pressure').textContent='الضغط '+fmt(w.pressure_msl,0)+' hPa';drawChart();
+const mh=marine.hourly,wh=weather.hourly,tbody=$('rows');tbody.innerHTML='';for(let i=0;i<24;i++){let tr=document.createElement('tr');const t=new Date(mh.time[i]);const vals=[t.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}),fmt(mh.sea_level_height_msl?.[i],2),fmt(mh.wave_height?.[i],2),fmt(wh.wind_speed_10m?.[i],1),fmt(wh.wind_direction_10m?.[i],0)];vals.forEach(v=>{let td=document.createElement('td');td.textContent=v;tr.append(td)});tbody.append(tr)}}
+function drawChart(){const cv=$('chart'),ctx=cv.getContext('2d'),d=marine.hourly.sea_level_height_msl||[],times=marine.hourly.time||[];const W=cv.width,H=cv.height,p={l:55,r:18,t:20,b:34};ctx.clearRect(0,0,W,H);if(!d.length)return;let vals=d.slice(0,48).filter(Number.isFinite),mn=Math.min(...vals),mx=Math.max(...vals);if(mx===mn){mx+=.1;mn-=.1}const x=i=>p.l+i/(Math.min(d.length,48)-1)*(W-p.l-p.r),y=v=>p.t+(mx-v)/(mx-mn)*(H-p.t-p.b);ctx.font='14px system-ui';ctx.strokeStyle='#23445d';ctx.fillStyle='#9db4c8';ctx.lineWidth=1;for(let k=0;k<=4;k++){let v=mn+(mx-mn)*k/4,yy=y(v);ctx.beginPath();ctx.moveTo(p.l,yy);ctx.lineTo(W-p.r,yy);ctx.stroke();ctx.fillText(v.toFixed(2),4,yy+5)}ctx.beginPath();vals.forEach((v,i)=>{if(i===0)ctx.moveTo(x(i),y(v));else ctx.lineTo(x(i),y(v))});ctx.strokeStyle='#55c7d9';ctx.lineWidth=3;ctx.stroke();ctx.lineTo(x(vals.length-1),H-p.b);ctx.lineTo(x(0),H-p.b);ctx.closePath();ctx.fillStyle='rgba(85,199,217,.12)';ctx.fill();ctx.fillStyle='#9db4c8';for(let i=0;i<vals.length;i+=6){ctx.fillText(new Date(times[i]).toLocaleTimeString('en-GB',{hour:'2-digit'}),x(i)-10,H-8)}}
+$('refresh').addEventListener('click',load);sel.addEventListener('change',load);load();if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script></body></html>
