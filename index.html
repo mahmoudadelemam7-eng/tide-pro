@@ -26,8 +26,8 @@
 <label class="field">عمق القاع (m)<input id="depth" type="number" min="1" max="8000" step="1" value="50"></label>
 <label class="field">حرارة السطح (°C)<input id="tSurface" type="number" step="0.1" value="25"></label>
 <label class="field">حرارة القاع (°C)<input id="tBottom" type="number" step="0.1" value="22"></label>
-<label class="field">ملوحة السطح (PSU)<input id="sSurface" type="number" step="0.1" value="40.0"></label>
-<label class="field">ملوحة القاع (PSU)<input id="sBottom" type="number" step="0.1" value="40.0"></label>
+<label class="field">ملوحة السطح (PSU)<input id="sSurface" type="number" step="0.1" value="35.0"></label>
+<label class="field">ملوحة القاع (PSU)<input id="sBottom" type="number" step="0.1" value="35.0"></label>
 <button class="primary" id="calcSvp">احسب SVP</button><button id="exportSvp">تصدير CSV</button></div>
 <div id="svpSummary" class="muted">—</div><div class="tablewrap" style="margin-top:12px"><table><thead><tr><th>Depth (m)</th><th>Temp (°C)</th><th>Salinity (PSU)</th><th>Sound velocity (m/s)</th></tr></thead><tbody id="svpRows"><tr><td colspan="4">أدخل القيم واضغط احسب.</td></tr></tbody></table></div>
 <div class="note">حدود المعادلة المستخدمة تقريبًا: حرارة 2–30°C، ملوحة 25–40 PSU، وعمق حتى 8000 m. لا تستخدم الملف التقديري لتصحيح MBES بدل قياس SVP/CTD عند الحاجة التشغيلية.</div></div></section>
